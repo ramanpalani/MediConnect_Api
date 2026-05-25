@@ -1,0 +1,6 @@
+@MediConnect_HostAddress = http://localhost:5219
+
+GET {{MediConnect_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
