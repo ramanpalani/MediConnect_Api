@@ -22,6 +22,9 @@ namespace MediConnect.Core.Entities
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
+        [StringLength(450)]
+        public string? CreatedByUserId { get; set; }
+
         public DateTime? UpdatedAt { get; set; }
 
         // Navigation

@@ -1,30 +1,35 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
 
-namespace MediConnect.Core.DTOs
+namespace MediConnect.Core.DTOs;
+
+public class CreateUserDto
 {
-    public class CreateUserDto
-    {
-        public string FirstName { get; set; } = string.Empty;
-        public string LastName { get; set; } = string.Empty;
+    [Required, StringLength(100)]
+    public string FirstName { get; set; } = string.Empty;
 
-        public string Email { get; set; } = string.Empty;
-        public string PhoneNumber { get; set; } = string.Empty;
+    [Required, StringLength(100)]
+    public string LastName { get; set; } = string.Empty;
 
-        public string Password { get; set; } = string.Empty;
+    [Required, EmailAddress, StringLength(256)]
+    public string Email { get; set; } = string.Empty;
 
-        public string Role { get; set; } = "Admin"; // for now
+    [Required]
+    public string PhoneNumber { get; set; } = string.Empty;
 
-        // profile
-        public DateTime? DateOfBirth { get; set; }
-        public string? Gender { get; set; }
-        public string? Address { get; set; }
-        public string? City { get; set; }
-        public string? State { get; set; }
-        public string? Pincode { get; set; }
-        public string? EmergencyMobileNumber { get; set; }
-    }
+    [Required, StringLength(50)]
+    public string Role { get; set; } = string.Empty;
+
+    public DateTime? DateOfBirth { get; set; }
+    [StringLength(10)]
+    public string? Gender { get; set; }
+    [StringLength(250)]
+    public string? Address { get; set; }
+    [StringLength(100)]
+    public string? City { get; set; }
+    [StringLength(100)]
+    public string? State { get; set; }
+    [StringLength(10)]
+    public string? Pincode { get; set; }
+    public string? EmergencyMobileNumber { get; set; }
+    public List<ProfessionalCredentialDto>? Credentials { get; set; }
 }

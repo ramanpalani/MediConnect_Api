@@ -18,7 +18,6 @@ namespace MediConnect.Application.Services
         private readonly RoleManager<ApplicationRoles> _roleManager;
         private readonly ILogger<AuthService> _logger;
         private readonly IEmailSender _emailSender;
-        // private readonly IMapper _mapper; // Uncomment if you need to map DTOs within this service
 
         public AuthService(
             UserManager<ApplicationUser> userManager,
@@ -33,7 +32,6 @@ namespace MediConnect.Application.Services
             _roleManager = roleManager;
             _logger = logger;
             _emailSender = emailSender;
-            // _mapper = mapper;
         }
 
         public async Task<IdentityResult> RegisterUserAsync(ApplicationUser user, string password, string roleName)
@@ -105,6 +103,12 @@ namespace MediConnect.Application.Services
             {
                 _logger.LogWarning("Login attempt for non-existent email: {Email}", email);
                 return SignInResult.Failed; // Return generic failed to prevent user enumeration
+            }
+
+            if (!user.IsActive)
+            {
+                _logger.LogWarning("Login attempt for deactivated user: {Email}", email);
+                return SignInResult.Failed;
             }
 
             // Check if the user is locked out before attempting password check

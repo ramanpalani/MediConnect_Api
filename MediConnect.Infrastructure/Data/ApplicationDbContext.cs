@@ -17,6 +17,12 @@ namespace MediConnect.Infrastructure.Data
         {
         }
         public DbSet<UserProfile> UserProfiles { get; set; } = default!;
+        public DbSet<Clinic> Clinics { get; set; } = default!;
+        public DbSet<ProfessionalCredential> ProfessionalCredentials { get; set; } = default!;
+        public DbSet<Appointment> Appointments { get; set; } = default!;
+        public DbSet<MedicalRecord> MedicalRecords { get; set; } = default!;
+        public DbSet<Prescription> Prescriptions { get; set; } = default!;
+        public DbSet<DeliveryRequest> DeliveryRequests { get; set; } = default!;
 
         // DbSets for your application-specific models.
         // These properties will be mapped to tables in your database.
@@ -31,6 +37,19 @@ namespace MediConnect.Infrastructure.Data
             // IMPORTANT: Call the base method to configure Identity models.
             // If you forget this, Identity tables will not be created correctly.
             base.OnModelCreating(modelBuilder);
+            modelBuilder.Entity<ProfessionalCredential>().HasOne<ApplicationUser>().WithMany()
+                .HasForeignKey(item => item.UserId).OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<ApplicationUser>().HasIndex(user => user.CreatedByUserId);
+            modelBuilder.Entity<ClinicStaffAccess>().HasIndex(x => new { x.ClinicId, x.UserId }).IsUnique();
+            modelBuilder.Entity<Appointment>().HasIndex(x => new { x.PatientId, x.StartsAtUtc });
+            modelBuilder.Entity<Appointment>().HasIndex(x => new { x.BookedByUserId, x.StartsAtUtc });
+            modelBuilder.Entity<Appointment>().HasIndex(x => new { x.DoctorId, x.StartsAtUtc });
+            modelBuilder.Entity<MedicalRecord>().HasIndex(x => new { x.PatientId, x.CreatedAtUtc });
+            modelBuilder.Entity<Prescription>().HasIndex(x => new { x.PatientId, x.IssuedAtUtc });
+            modelBuilder.Entity<Prescription>().HasOne<Appointment>().WithMany()
+                .HasForeignKey(prescription => prescription.AppointmentId).OnDelete(DeleteBehavior.NoAction);
+            modelBuilder.Entity<DeliveryRequest>().HasIndex(x => new { x.PharmacyId, x.Status });
+            modelBuilder.Entity<DeliveryRequest>().HasIndex(x => x.PrescriptionId);
 
 
             //modelBuilder.Entity<ApplicationUser>()

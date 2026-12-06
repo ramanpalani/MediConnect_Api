@@ -1,16 +1,14 @@
-﻿using MediConnect.Application.DTOs;
+using MediConnect.Application.DTOs;
 using MediConnect.Core.DTOs;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace MediConnect.Core.Interfaces
+namespace MediConnect.Core.Interfaces;
+
+public interface IUserService
 {
-    public interface IUserService
-    {
-        Task<UserResponseDto> CreateUserAsync(CreateUserDto dto);
-        Task<List<UserResponseDto>> GetAllUsersAsync();
-    }
+    Task<UserResponseDto> CreateUserAsync(CreateUserDto dto, string creatorId);
+    Task<List<UserResponseDto>> GetAllUsersAsync(string? role = null, string? creatorId = null);
+    Task<UserResponseDto?> GetUserByIdAsync(string id);
+    Task<UserResponseDto> UpdateUserAsync(string id, UpdateUserDto dto);
+    Task DeactivateUserAsync(string id);
+    Task ActivateUserAsync(string id);
 }

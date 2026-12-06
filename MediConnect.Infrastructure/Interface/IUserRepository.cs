@@ -1,26 +1,19 @@
-﻿using MediConnect.Application.DTOs;
+using MediConnect.Application.DTOs;
 using MediConnect.Core.Entities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace MediConnect.Infrastructure.Interface
+namespace MediConnect.Infrastructure.Interface;
+
+public interface IUserRepository
 {
-    public interface IUserRepository
-    {
-        Task<bool> EmailExistsAsync(string email);
-
-        Task<ApplicationUser> CreateUserAsync(ApplicationUser user, string password);
-
-        Task AddProfileAsync(UserProfile profile);
-
-        Task AddToRoleAsync(ApplicationUser user, string role);
-
-        Task<List<string>> GetRolesAsync(ApplicationUser user);
-        Task<List<UserResponseDto>> GetAllUsersAsync();
-
-        Task SaveChangesAsync();
-    }
+    Task<bool> EmailExistsAsync(string email);
+    Task CreateAccountAsync(ApplicationUser user, UserProfile profile, string role, IReadOnlyList<ProfessionalCredential> credentials);
+    Task<List<ProfessionalCredential>> GetCredentialsAsync(string userId);
+    Task ReplaceCredentialsAsync(string userId, IReadOnlyList<ProfessionalCredential> credentials);
+    Task<ApplicationUser?> GetUserByIdAsync(string id);
+    Task AddProfileAsync(UserProfile profile);
+    Task<UserProfile?> GetProfileAsync(string userId);
+    Task UpdateUserAsync(ApplicationUser user);
+    Task<List<string>> GetRolesAsync(ApplicationUser user);
+    Task<List<UserResponseDto>> GetAllUsersAsync(string? role = null, string? creatorId = null);
+    Task SaveChangesAsync();
 }
